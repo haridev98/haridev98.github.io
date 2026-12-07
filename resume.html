@@ -219,6 +219,10 @@ header{background:color-mix(in srgb,var(--bg) 38%,transparent);-webkit-backdrop-
 :root[data-theme="dark"] header{background:color-mix(in srgb,var(--bg) 30%,transparent)}
 /* phones: the blur lives on a background layer, because blurring the header itself would drag the fixed bottom nav up into it */
 @media (max-width:760px){header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 48%,transparent);-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%)}:root[data-theme="dark"] header::before{background:color-mix(in srgb,var(--bg) 44%,transparent)}}
+
+/* resume header: contact tiles and buttons span the same width as the cards below */
+.rhead .reach{max-width:none}
+@media (min-width:761px){.rhead .btns{width:100%}}
 </style>
 </head>
 <body>
