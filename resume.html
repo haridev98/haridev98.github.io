@@ -213,6 +213,12 @@ main{overflow-x:clip}
 .item .meta+p{margin:0}
 .item>:last-child{margin-bottom:0}
 @media (min-width:761px){.skillgrid,.courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* top bar: more see-through, lighter frosting */
+header{background:color-mix(in srgb,var(--bg) 38%,transparent);-webkit-backdrop-filter:blur(8px) saturate(120%);backdrop-filter:blur(8px) saturate(120%)}
+:root[data-theme="dark"] header{background:color-mix(in srgb,var(--bg) 30%,transparent)}
+/* phones: the blur lives on a background layer, because blurring the header itself would drag the fixed bottom nav up into it */
+@media (max-width:760px){header{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 48%,transparent);-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%)}:root[data-theme="dark"] header::before{background:color-mix(in srgb,var(--bg) 44%,transparent)}}
 </style>
 </head>
 <body>
